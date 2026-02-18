@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <header>
+      <div class="brand">
+        <span class="icon">➜</span>
+        <span>DRAFT</span>
+      </div>
+      <div class="status" id="statusIndicator">
+        <span class="dot"></span>
+        <span class="text">READY</span>
+      </div>
+    </header>
+
+    <main>
+      <textarea 
+        id="editor" 
+        placeholder="Type to think..." 
+        spellcheck="false" 
+        autofocus
+      ></textarea>
+    </main>
+
+    <footer>
+      <div class="stats">
+        <span id="charCount">0</span> chars
+        <span class="divider">/</span>
+        <span id="wordCount">0</span> words
+      </div>
+      
+      <div class="actions">
+        <button id="copyBtn" class="btn-text">COPY_ALL</button>
+        <button id="downloadBtn" class="btn-text">SAVE_MD</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

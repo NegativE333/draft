@@ -1,0 +1,20 @@
+{
+    "manifest_version": 3,
+    "name": "Draft // Zen Editor",
+    "version": "1.1",
+    "description": "A minimal, privacy-first scratchpad for developers.",
+    "permissions": ["storage"],
+    "action": {
+      "default_title": "Open Draft",
+      "default_popup": "panel.html"
+    },
+    "commands": {
+      "_execute_action": {
+        "suggested_key": {
+          "default": "Ctrl+Shift+E",
+          "mac": "Command+Shift+E"
+        },
+        "description": "Toggle Draft"
+      }
+    }
+  }
