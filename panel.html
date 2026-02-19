@@ -36,6 +36,18 @@
       </div>
       <div class="header-actions">
         <div class="save-status" id="saveStatus">Synced</div>
+        <button id="btnHelp" class="header-btn" type="button" title="Keyboard shortcuts">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+        <button id="btnWordWrap" class="header-btn" type="button" title="Toggle word wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h18M3 6h18M3 18h9"/>
+          </svg>
+        </button>
         <button id="btnTheme" class="header-btn" type="button" title="Toggle theme">
           <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -75,6 +87,56 @@
     </footer>
 
   </main>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Keyboard Shortcuts</h3>
+        <button id="closeModal" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcut-group">
+          <h4>Draft Management</h4>
+          <div class="shortcut-item">
+            <span class="shortcut-key"><kbd>Ctrl</kbd> + <kbd>N</kbd></span>
+            <span class="shortcut-desc">New draft</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-key"><kbd>Ctrl</kbd> + <kbd>S</kbd></span>
+            <span class="shortcut-desc">Force save</span>
+          </div>
+        </div>
+        <div class="shortcut-group">
+          <h4>Commands</h4>
+          <div class="shortcut-item">
+            <span class="shortcut-key"><code>/lorem</code></span>
+            <span class="shortcut-desc">Insert lorem ipsum (114 chars)</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-key"><code>/date</code></span>
+            <span class="shortcut-desc">Insert current date</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-key"><code>/time</code></span>
+            <span class="shortcut-desc">Insert current time</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-key"><code>/now</code></span>
+            <span class="shortcut-desc">Insert timestamp</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-key"><code>/uuid</code></span>
+            <span class="shortcut-desc">Generate UUID</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-key"><code>/todo</code></span>
+            <span class="shortcut-desc">Insert TODO comment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
