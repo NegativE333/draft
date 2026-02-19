@@ -295,6 +295,7 @@ header {
   flex: 1;
   background: var(--bg-panel);
   padding: 16px;
+  position: relative;
 }
 
 textarea {
@@ -312,6 +313,60 @@ textarea {
   outline: none;
   tab-size: 2;
   -moz-tab-size: 2;
+}
+
+.find-bar {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 10px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.find-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-family: var(--font-code);
+  font-size: 11px;
+  width: 140px;
+}
+
+.find-input::placeholder {
+  color: var(--text-muted);
+}
+
+.find-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.find-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.find-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 textarea::placeholder {

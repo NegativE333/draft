@@ -12,6 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const shortcutsModal = document.getElementById('shortcutsModal');
   const closeModal = document.getElementById('closeModal');
   const btnFormat = document.getElementById('btnFormat');
+  const findBar = document.getElementById('findBar');
+  const findInput = document.getElementById('findInput');
+  const findPrevBtn = document.getElementById('findPrev');
+  const findNextBtn = document.getElementById('findNext');
+  const findCloseBtn = document.getElementById('findClose');
   
     // STATE
     let drafts = [];
@@ -20,6 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let isLightTheme = false;
   let wordWrapEnabled = true;
   let editingTitleIndex = null;
+  let lastFindIndex = -1;
+  let lastFindTerm = '';
   
     // --- 1. INITIALIZATION ---
   chrome.storage.local.get(['draftsWorkspace', 'theme'], (res) => {
@@ -129,8 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
       saveStatus.textContent = 'Unsaved';
     }
     
-    updateStats();
-
+      updateStats();
+      
     if (drafts[activeIndex]) {
       drafts[activeIndex].content = editor.value;
       drafts[activeIndex].updatedAt = Date.now();
@@ -347,9 +354,9 @@ document.addEventListener('DOMContentLoaded', () => {
         loadActiveTab();
     saveStatus.textContent = 'Tab deleted';
     setTimeout(() => (saveStatus.textContent = 'Synced'), 1200);
-  }
-
-  // --- 4. FOOTER TOOLS ---
+    }
+  
+    // --- 4. FOOTER TOOLS ---
   btnFormat.addEventListener('click', () => {
       try {
         const obj = JSON.parse(editor.value);
@@ -397,6 +404,75 @@ document.addEventListener('DOMContentLoaded', () => {
       saveStatus.textContent = 'Synced';
     }, 1000);
   });
+
+  // --- 3. FIND IN DRAFT ---
+  // --- 3. FIND IN DRAFT ---
+  function openFindBar() {
+    if (!findBar || !findInput) return;
+    findBar.style.display = 'flex';
+    findInput.focus();
+    findInput.select();
+  }
+
+  function closeFindBar() {
+    if (!findBar || !findInput) return;
+    findBar.style.display = 'none';
+    lastFindIndex = -1;
+    lastFindTerm = '';
+    editor.focus();
+  }
+
+  function findInEditor(direction = 1) {
+    if (!findInput) return;
+    const term = findInput.value;
+    if (!term) return;
+
+    const text = editor.value;
+    const lowerText = text.toLowerCase();
+    const lowerTerm = term.toLowerCase();
+    const fromIndex =
+      direction === 1
+        ? editor.selectionEnd
+        : editor.selectionStart - 1;
+
+    let idx = -1;
+    if (direction === 1) {
+      idx = lowerText.indexOf(lowerTerm, fromIndex);
+      if (idx === -1) {
+        idx = lowerText.indexOf(lowerTerm, 0); // wrap
+      }
+    } else {
+      const searchText = lowerText.substring(0, fromIndex + 1);
+      idx = searchText.lastIndexOf(lowerTerm);
+      if (idx === -1) {
+        idx = lowerText.lastIndexOf(lowerTerm); // wrap
+      }
+    }
+
+    if (idx !== -1) {
+      lastFindIndex = idx;
+      lastFindTerm = term;
+      const end = idx + term.length;
+      editor.focus();
+      editor.setSelectionRange(idx, end);
+    }
+  }
+
+  if (findNextBtn && findPrevBtn && findCloseBtn && findInput) {
+    findNextBtn.addEventListener('click', () => findInEditor(1));
+    findPrevBtn.addEventListener('click', () => findInEditor(-1));
+    findCloseBtn.addEventListener('click', closeFindBar);
+
+    findInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        findInEditor(e.shiftKey ? -1 : 1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeFindBar();
+      }
+    });
+  }
 
   // --- 5. WORD WRAP TOGGLE ---
   chrome.storage.local.get(['wordWrap'], (res) => {
@@ -480,6 +556,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const titleRect = currentTabTitle.getBoundingClientRect();
     const parentRect = currentTabTitle.parentElement.getBoundingClientRect();
     const leftOffset = titleRect.left - parentRect.left;
+    // Constrain width so it doesn't overlap the right side (Synced / icons)
+    const availableWidth = parentRect.width - leftOffset - 24; // 24px right padding
+    const inputWidth = Math.max(140, Math.min(220, availableWidth));
     
     input.style.cssText = `
       position: absolute;
@@ -495,7 +574,8 @@ document.addEventListener('DOMContentLoaded', () => {
       color: var(--text-main);
       font-family: var(--font-ui);
       outline: none;
-      width: 220px;
+      width: ${inputWidth}px;
+      max-width: ${inputWidth}px;
       z-index: 100;
     `;
     
@@ -567,6 +647,14 @@ document.addEventListener('DOMContentLoaded', () => {
       updateLastEdited();
       saveStatus.textContent = 'Saved';
       setTimeout(() => (saveStatus.textContent = 'Synced'), 800);
+      }
+
+    // Ctrl/Cmd + F: Open find bar (only where available)
+    if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+      if (findBar && findInput) {
+        e.preventDefault();
+        openFindBar();
+      }
       }
     });
   });
